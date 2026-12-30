@@ -1,0 +1,198 @@
+{
+  "sections": {
+    "main": {
+      "type": "djk-course",
+      "blocks": {
+        "review1": {
+          "type": "review",
+          "settings": {
+            "author": "Hendrix Effect(NWI)",
+            "quote": "Your course here fast-tracks directly to all the most powerful and effective points! Bravo!"
+          }
+        },
+        "review2": {
+          "type": "review",
+          "settings": {
+            "author": "Tom Atkins",
+            "quote": "I would tell them that it was a massive amount of information and was exceptionally put together."
+          }
+        },
+        "review3": {
+          "type": "review",
+          "settings": {
+            "author": "Anonymous masterclass attendee",
+            "quote": "Take the class and learn from someone doing it."
+          }
+        },
+        "module1": {
+          "type": "module",
+          "settings": {
+            "title": "Start here",
+            "body": "Compare boosting a post with using Ads Manager and find the resources that go with each lesson."
+          }
+        },
+        "module2": {
+          "type": "module",
+          "settings": {
+            "title": "Choose the right campaign",
+            "body": "Match traffic, engagement, leads and sales campaigns to the action you want a listener to take."
+          }
+        },
+        "module3": {
+          "type": "module",
+          "settings": {
+            "title": "Plan your campaign",
+            "body": "Look at the economics of the gig, set a budget and decide how far people might drive to see you."
+          }
+        },
+        "module4": {
+          "type": "module",
+          "settings": {
+            "title": "Create your ad",
+            "body": "Choose a clip, frame it for the placement and write copy that tells fans what to do next."
+          }
+        },
+        "module5": {
+          "type": "module",
+          "settings": {
+            "title": "Get set up in Meta",
+            "body": "Find the right ad account, learn how campaigns, ad sets and ads fit together, then follow the Pixel installation and event checks."
+          }
+        },
+        "module6": {
+          "type": "module",
+          "settings": {
+            "title": "Build in Ads Manager",
+            "body": "Follow four demonstrations covering traffic, engagement, leads and sales. Choose the build that fits your next campaign."
+          }
+        },
+        "module7": {
+          "type": "module",
+          "settings": {
+            "title": "Retarget interested fans",
+            "body": "Build custom audiences and follow a Chicago example to reach people who already know your music."
+          }
+        },
+        "module8": {
+          "type": "module",
+          "settings": {
+            "title": "Read your results",
+            "body": "Check delivery, look for where people drop off and decide what to adjust while the campaign is running."
+          }
+        },
+        "resource1": {
+          "type": "resource",
+          "settings": {
+            "title": "Ad Creative Planning Worksheet",
+            "body": "Choose your footage, message and call to action."
+          }
+        },
+        "resource2": {
+          "type": "resource",
+          "settings": {
+            "title": "Meta Ads Terminology",
+            "body": "Look up unfamiliar terms as you build."
+          }
+        },
+        "resource3": {
+          "type": "resource",
+          "settings": {
+            "title": "Troubleshooting Quick Reference",
+            "body": "Know what to check when an ad stalls."
+          }
+        },
+        "resource4": {
+          "type": "resource",
+          "settings": {
+            "title": "Master Campaign Launch Checklist",
+            "body": "Review settings before spending money."
+          }
+        },
+        "resource5": {
+          "type": "resource",
+          "settings": {
+            "title": "Campaign Performance Tracker",
+            "body": "Compare spend and results over time."
+          }
+        },
+        "question1": {
+          "type": "question",
+          "settings": {
+            "title": "I’ve only boosted posts. Can I follow along?",
+            "body": "Yes. We start with the difference between boosting and Ads Manager, then walk through the setup and campaign builds step by step."
+          }
+        },
+        "question2": {
+          "type": "question",
+          "settings": {
+            "title": "What if the venue sells the tickets?",
+            "body": "You can send people to the venue’s ticket link. Purchase tracking depends on the data the venue shares. I’ll show you how I use ticket counts to help judge a campaign."
+          }
+        },
+        "question3": {
+          "type": "question",
+          "settings": {
+            "title": "Do I need my own website?",
+            "body": "Some campaigns can run without one. For the website Pixel and purchase tracking examples, you’ll need access to a site you can configure."
+          }
+        },
+        "question4": {
+          "type": "question",
+          "settings": {
+            "title": "How much should I budget for ads?",
+            "body": "That depends on the gig, your margins and your goal. The planning module walks through that decision. You pay Meta separately for any ads you run."
+          }
+        },
+        "question5": {
+          "type": "question",
+          "settings": {
+            "title": "How is this different from the live masterclass?",
+            "body": "The course combines recordings from the live training with additional lessons, including ad account setup and Pixel installation. You can revisit the demonstrations and download the expanded workbook and individual guides."
+          }
+        },
+        "question6": {
+          "type": "question",
+          "settings": {
+            "title": "Is this a subscription?",
+            "body": "No. One payment covers the self-paced course and downloads. Live coaching and personal account reviews are not included."
+          }
+        }
+      },
+      "block_order": [
+        "review1",
+        "review2",
+        "review3",
+        "module1",
+        "module2",
+        "module3",
+        "module4",
+        "module5",
+        "module6",
+        "module7",
+        "module8",
+        "resource1",
+        "resource2",
+        "resource3",
+        "resource4",
+        "resource5",
+        "question1",
+        "question2",
+        "question3",
+        "question4",
+        "question5",
+        "question6"
+      ],
+      "settings": {
+        "headline": "Learn to run Facebook & Instagram ads for your music.",
+        "intro": "I’m Dylan Koch, drummer with the Koch-Marshall Trio. Follow me through Ads Manager to promote a show, grow your email list or sell merch using footage you already have.",
+        "lessons": 33,
+        "pages": 88,
+        "portrait": "shopify://shop_images/iU0O-yuA_02bee8a2-a15f-4fbf-ac07-30d89f7d5858.jpg",
+        "story": "<p>I’ve heard that one more times than I’d like to admit. You post the gig, drive hundreds of miles, play the show and find out the next morning that people who wanted to be there missed it.</p><p>I play drums and run ads for our band. When a venue handles ticket sales, I check in for ticket counts while the campaign is running. A cheap click only tells me so much.</p><p>I’ll show you how I decide which gigs are worth advertising, what I’m willing to spend and when I’d change the ad.</p>"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

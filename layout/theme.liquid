@@ -352,7 +352,7 @@
       {%- render 'cart-drawer' -%}
     {%- endif -%}
 
-    {%- unless is_naked_page -%}
+    {%- unless is_naked_page or template.suffix == 'meta-ads-course' -%}
       {% sections 'header-group' %}
     {%- endunless -%}
 
@@ -360,7 +360,7 @@
       {{ content_for_layout }}
     </main>
 
-    {%- unless is_naked_page -%}
+    {%- unless is_naked_page or template.suffix == 'meta-ads-course' -%}
       {% sections 'footer-group' %}
     {%- endunless -%}
 
