@@ -20,3 +20,17 @@
   setup(document);
   document.addEventListener('shopify:section:load', event => setup(event.target));
 })();
+
+// Cards stay fully visible when scripts, motion or IntersectionObserver are off.
+(() => {
+  if (!window.IntersectionObserver || window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      document.documentElement.classList.contains('djk-no-motion')) return;
+  const reveal = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('dkc-enter');
+      reveal.unobserve(entry.target);
+    }
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.dkc-reviews figure, .dkc-paths > div').forEach(card => reveal.observe(card));
+})();

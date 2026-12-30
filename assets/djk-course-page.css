@@ -78,3 +78,85 @@
   .dkc-facts strong { font-size: 32px; }
   .dkc small { font-size: 12px; }
 }
+
+/* Keep the desktop hero as designed. Compact the phone layout only. */
+.dkc .dkc-short { display: none; }
+@media (max-width: 580px) {
+  .dkc-hero { text-align: center; gap: 12px; padding: 20px 0 16px; }
+  .dkc-hero > div { display: contents; }
+  .dkc-hero .dkc-tag, .dkc .dkc-long { display: none; }
+  .dkc .dkc-short { display: block; }
+  .dkc-hero h1 { font-size: clamp(28px, 8vw, 34px); line-height: 1.08; }
+  .dkc-hero .dkc-art {
+    grid-row: 2; justify-self: center; width: min(82vw, 300px);
+    width: min(82vw, 36svh, 320px);
+    box-shadow: 0 15px 32px #0007, 0 0 36px #1390ff1f;
+  }
+  .dkc-hero p.dkc-short { margin: 0 auto; max-width: 36ch; font-size: 15px; line-height: 1.4; text-wrap: balance; }
+  .dkc-hero .dkc-buy { margin: 0; padding: 14px 12px; }
+  .dkc-hero small { margin: -4px 0 0; line-height: 1.4; }
+  .dkc-facts { grid-template-columns: 1fr 1fr 1.45fr 1fr; padding: 14px 0; font-size: clamp(11px,3vw,13px); line-height: 1.3; }
+  .dkc-facts li:nth-child(3) { border-left: var(--line); }
+  .dkc-facts strong { font-size: 26px; }
+}
+@media (max-width: 580px) and (max-height: 740px) {
+  .dkc-hero { gap: 9px; padding: 12px 0; }
+  .dkc-hero h1 { font-size: 27px; }
+  .dkc-hero .dkc-art { width: min(70vw,32svh); }
+  .dkc-facts { padding: 10px 0; }
+}
+
+/* Light falls from the upper edge of each panel. */
+.dkc-feedback { position: relative; isolation: isolate; }
+.dkc-feedback::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse at 45% 55%, #1369be26, transparent 68%);
+}
+.dkc-feedback .dkc-tag { margin-bottom: 12px; }
+.dkc-reviews, .dkc-paths { gap: clamp(16px,2vw,24px); }
+.dkc-reviews figure, .dkc-paths > div {
+  --glint: 56,189,248;
+  position: relative; border-radius: 20px; padding: clamp(22px,2.2vw,32px);
+  border: 1px solid transparent;
+  background: radial-gradient(ellipse at 0 0,rgba(var(--glint),.13),transparent 72%) padding-box,
+    linear-gradient(145deg,#101b2b,#090e19) padding-box,
+    linear-gradient(145deg,rgba(var(--glint),.55),#283448 50%,#172033) border-box;
+  box-shadow: inset 0 1px 0 #ffffff0f, 0 4px 6px #0002, 0 18px 36px -15px #000b;
+}
+.dkc-reviews figure:nth-child(2) { --glint: 214,177,94; }
+.dkc-reviews figure::before {
+  content: ""; width: 40px; height: 30px; margin-bottom: 20px;
+  background: rgb(var(--glint));
+  clip-path: polygon(0 100%, 0 55%, 20% 0, 42% 0, 29% 49%, 42% 49%, 42% 100%, 0 100%, 58% 100%, 58% 55%, 78% 0, 100% 0, 87% 49%, 100% 49%, 100% 100%, 58% 100%);
+}
+.dkc-reviews blockquote { flex: 1; font-size: clamp(19px,1.5vw,23px); line-height: 1.45; letter-spacing: -.015em; margin-bottom: 24px; }
+.dkc-reviews figcaption { border-top: var(--line); padding-top: 16px; font-weight: 600; }
+.dkc-paths { counter-reset: pathway; }
+.dkc-paths > div::before {
+  counter-increment: pathway; content: counter(pathway,decimal-leading-zero);
+  display: block; color: var(--blue); font: 600 14px/1 var(--djk-font-heading,sans-serif);
+  letter-spacing: .1em; margin-bottom: 24px;
+}
+.dkc-paths p { margin: 12px 0 0; }
+.dkc-tint { background: radial-gradient(ellipse at 12% 20%,#12356550,transparent 65%), var(--panel); }
+.dkc .dkc-photo { box-shadow: 0 24px 44px -16px #000b,0 0 0 1px #ffffff1c; }
+.dkc details[open] summary { color: var(--blue); }
+.dkc-close { background: radial-gradient(ellipse at bottom,#11437288,transparent 72%); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html:not(.djk-no-motion) .dkc :is(.dkc-reviews figure,.dkc-paths > div) { transition: transform .32s ease, box-shadow .32s ease; }
+  html:not(.djk-no-motion) .dkc :is(.dkc-reviews figure,.dkc-paths > div):hover {
+    transform: translateY(-6px);
+    box-shadow: inset 0 1px 0 #ffffff22, 0 20px 42px -15px #000d, 0 0 30px rgba(var(--glint),.12);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.djk-no-motion) .dkc .dkc-enter { animation-name: dkc-arrive; animation-duration: .58s; animation-timing-function: cubic-bezier(.2,.7,.25,1); animation-fill-mode: backwards; }
+  @media (min-width: 850px) {
+    .dkc .dkc-enter:nth-child(2) { animation-delay: .08s; }
+    .dkc .dkc-enter:nth-child(3) { animation-delay: .16s; }
+  }
+}
+@keyframes dkc-arrive {
+  from { opacity: .45; transform: perspective(850px) translateY(16px) rotateX(-5deg); }
+  to { opacity: 1; transform: none; }
+}

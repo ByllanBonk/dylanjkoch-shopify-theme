@@ -21,7 +21,8 @@
       <div>
         <p class="dkc-tag">{{ course.title | default: page.title | escape }}</p>
         <h1>{{ section.settings.headline | escape }}</h1>
-        <p>{{ section.settings.intro | escape }}</p>
+        <p class="dkc-long">{{ section.settings.intro | escape }}</p>
+        <p class="dkc-short">Promote shows, grow your email list and sell merch with touring drummer Dylan Koch.</p>
         {{ buy }}
         <small>One-time payment · Self-paced · Ad spend separate</small>
       </div>
@@ -31,13 +32,14 @@
     </header>
     <ul class="dkc-facts" role="list">
       <li><strong>{{ modules.size }}</strong>modules</li>
-      <li><strong>{{ section.settings.lessons }}</strong>video lessons</li>
-      <li><strong>{{ section.settings.pages }}</strong>workbook pages</li>
-      <li><strong>{{ resources.size }}</strong>bonus downloads</li>
+      <li><strong>{{ section.settings.lessons }}</strong><span class="dkc-long">video </span>lessons</li>
+      <li><strong>{{ section.settings.pages }}</strong><span class="dkc-long">workbook pages</span><span class="dkc-short">pg. workbook</span></li>
+      <li><strong>{{ resources.size }}</strong><span class="dkc-long">bonus downloads</span><span class="dkc-short">bonuses</span></li>
     </ul>
     {%- if reviews.size > 0 -%}
-      <section class="dkc-band">
-        <h2 class="dkc-tag">From the live masterclass</h2>
+      <section class="dkc-band dkc-feedback">
+        <p class="dkc-tag">From the live masterclass</p>
+        <h2>What musicians had to say</h2>
         <div class="dkc-reviews">
           {%- for block in reviews -%}
             <figure {{ block.shopify_attributes }}>
