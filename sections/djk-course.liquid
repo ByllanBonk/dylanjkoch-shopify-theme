@@ -1,0 +1,257 @@
+{{ 'djk-course.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign offer = product.selected_or_first_available_variant
+  assign art = section.settings.art | default: product.featured_image
+  assign modules = section.blocks | where: 'type', 'module'
+  assign reviews = section.blocks | where: 'type', 'review'
+  assign questions = section.blocks | where: 'type', 'question'
+  assign resources = section.blocks | where: 'type', 'resource'
+-%}
+{%- capture buy -%}
+  {%- if offer.available -%}
+    <a class="dkc-buy" href="{{ routes.cart_url }}/{{ offer.id }}:1">Get the full course <span>{{ offer.price | money_without_trailing_zeros }}</span></a>
+  {%- else -%}
+    <button class="dkc-buy" disabled>Currently unavailable</button>
+  {%- endif -%}
+{%- endcapture -%}
+<article class="dkc" id="Course-{{ section.id }}">
+  <div class="dkc-wrap">
+    <nav aria-label="Course navigation">
+      <a href="{{ routes.root_url }}">{{ shop.name | escape }}</a>
+      <a href="#lessons-{{ section.id }}">Curriculum</a>
+      <a href="#faq-{{ section.id }}">FAQ</a>
+    </nav>
+    <header class="dkc-grid dkc-hero">
+      <div>
+        <p class="dkc-tag">{{ product.title | escape }}</p>
+        <h1>{{ section.settings.headline | escape }}</h1>
+        <p>{{ section.settings.intro | escape }}</p>
+        {{ buy }}
+        <small>One-time payment · Self-paced · Ad spend separate</small>
+      </div>
+      {%- if art != blank -%}
+        {{ art | image_url: width: 1500 | image_tag: widths: '360,540,720,960,1200,1500', sizes: '(min-width: 1200px) 530px, (min-width: 850px) 44vw, 92vw', loading: 'eager', fetchpriority: 'high', class: 'dkc-art' }}
+      {%- endif -%}
+    </header>
+    <ul class="dkc-facts" role="list">
+      <li><strong>{{ modules.size }}</strong>modules</li>
+      <li><strong>{{ section.settings.lessons }}</strong>video lessons</li>
+      <li><strong>{{ section.settings.pages }}</strong>workbook pages</li>
+      <li><strong>{{ resources.size }}</strong>bonus downloads</li>
+    </ul>
+    {%- if reviews.size > 0 -%}
+      <section class="dkc-band">
+        <h2 class="dkc-tag">From the live masterclass</h2>
+        <div class="dkc-reviews">
+          {%- for block in reviews -%}
+            <figure {{ block.shopify_attributes }}>
+              <blockquote>“{{ block.settings.quote | escape }}”</blockquote>
+              <figcaption>{{ block.settings.author | escape }}</figcaption>
+            </figure>
+          {%- endfor -%}
+        </div>
+      </section>
+    {%- endif -%}
+  </div>
+  <div class="dkc-tint">
+    <section class="dkc-wrap dkc-grid dkc-band">
+      {%- if section.settings.portrait != blank -%}
+        {{ section.settings.portrait | image_url: width: 1200 | image_tag: widths: '360,540,720,960,1200', sizes: '(min-width: 850px) 44vw, 92vw', loading: 'lazy', class: 'dkc-photo', alt: 'Dylan Koch' }}
+      {%- endif -%}
+      <div>
+        <p class="dkc-tag">Dylan Koch · Koch-Marshall Trio</p>
+        <h2>“Wait. You guys were in town? I would’ve come!”</h2>
+        {{ section.settings.story }}
+        {{ buy }}
+      </div>
+    </section>
+  </div>
+  <div class="dkc-wrap">
+    <section class="dkc-band">
+      <p class="dkc-tag">What you’ll learn</p>
+      <h2>What are you promoting next?</h2>
+      <div class="dkc-paths">
+        <div><h3>A show</h3><p>Work out what you can afford to spend, pick a driving radius and send fans to the venue’s ticket page.</p></div>
+        <div><h3>A release or merch</h3><p>Turn a performance clip into an ad, choose a campaign objective and reach people who’ve watched you play.</p></div>
+        <div><h3>Your email list</h3><p>Give listeners a reason to sign up, build a leads campaign and track what each new subscriber costs.</p></div>
+      </div>
+    </section>
+    {%- if section.settings.preview != blank -%}
+      <section class="dkc-band">
+        <h2>Take a look inside</h2>
+        <p>Browse the modules, open a lesson and scroll below the video to find the accompanying downloads.</p>
+        {{ section.settings.preview | video_tag: controls: true, preload: 'none', image_size: '1200x', playsinline: true }}
+      </section>
+    {%- endif -%}
+    <section class="dkc-band dkc-grid dkc-start" id="lessons-{{ section.id }}">
+      <div>
+        <p class="dkc-tag">Inside the course</p>
+        <h2>Build a campaign along with me.</h2>
+        <p>Keep Ads Manager open in another tab. Pause the demonstration, make your selections and pick up where you left off.</p>
+        {{ buy }}
+      </div>
+      <div>
+        {%- for block in modules -%}
+          <details {{ block.shopify_attributes }}>
+            <summary><b>{{ forloop.index | prepend: '0' | slice: -2, 2 }}</b>{{ block.settings.title | escape }}</summary>
+            <p>{{ block.settings.body | escape }}</p>
+          </details>
+        {%- endfor -%}
+      </div>
+    </section>
+  </div>
+  <div class="dkc-tint">
+    <section class="dkc-wrap dkc-band dkc-grid">
+      <div>
+        <p class="dkc-tag">Included with the course</p>
+        <h2>Keep the workbook open for your next gig.</h2>
+        <p>The {{ section.settings.pages }}-page workbook brings the lesson guides and worksheets together. Download individual guides as you go, plus these tools for planning and reviewing your ads.</p>
+      </div>
+      <dl>
+        {%- for block in resources -%}
+          <div {{ block.shopify_attributes }}><dt>{{ block.settings.title | escape }}</dt><dd>{{ block.settings.body | escape }}</dd></div>
+        {%- endfor -%}
+      </dl>
+    </section>
+  </div>
+  <div class="dkc-wrap">
+    <section class="dkc-band dkc-grid dkc-start" id="faq-{{ section.id }}">
+      <h2>Before you join</h2>
+      <div>
+        {%- for block in questions -%}
+          <details {{ block.shopify_attributes }}>
+            <summary>{{ block.settings.title | escape }}</summary>
+            <p>{{ block.settings.body | escape }}</p>
+          </details>
+        {%- endfor -%}
+      </div>
+    </section>
+    <section class="dkc-close dkc-band">
+      <p class="dkc-tag">{{ product.title | escape }}</p>
+      <h2>Ready to run your own ads?</h2>
+      <p>{{ section.settings.lessons }} lessons, the complete workbook and all {{ resources.size }} bonus downloads.</p>
+      {{ buy }}
+      <small>One-time payment · Ad spend separate · Results vary</small>
+    </section>
+    <footer><a href="{{ routes.root_url }}">{{ shop.name | escape }}</a>
+      {%- for policy in shop.policies -%}
+        {%- if policy.body != blank -%}<a href="{{ policy.url }}">{{ policy.title | escape }}</a>{%- endif -%}
+      {%- endfor -%}
+    </footer>
+  </div>
+  <div class="dkc-dock" hidden>{{ buy }}</div>
+</article>
+<script src="{{ 'djk-course.js' | asset_url }}" defer="defer"></script>
+{% schema %}
+{
+  "name": "DJK Meta Ads course",
+  "settings": [
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "Headline"
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Introduction"
+    },
+    {
+      "type": "image_picker",
+      "id": "art",
+      "label": "Override product image"
+    },
+    {
+      "type": "image_picker",
+      "id": "portrait",
+      "label": "Instructor photo"
+    },
+    {
+      "type": "richtext",
+      "id": "story",
+      "label": "Instructor story"
+    },
+    {
+      "type": "video",
+      "id": "preview",
+      "label": "Silent course walkthrough"
+    },
+    {
+      "type": "number",
+      "id": "lessons",
+      "label": "Lesson count"
+    },
+    {
+      "type": "number",
+      "id": "pages",
+      "label": "Workbook pages"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Masterclass review",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Approved excerpt"
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Approved attribution"
+        }
+      ]
+    },
+    {
+      "type": "module",
+      "name": "Module",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "textarea",
+          "id": "body",
+          "label": "Description"
+        }
+      ]
+    },
+    {
+      "type": "resource",
+      "name": "Download",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "textarea",
+          "id": "body",
+          "label": "Description"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "name": "FAQ",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "textarea",
+          "id": "body",
+          "label": "Description"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
