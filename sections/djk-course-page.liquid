@@ -20,7 +20,7 @@
     <header class="dkc-grid dkc-hero">
       <div>
         <p class="dkc-tag">{{ course.title | default: page.title | escape }}</p>
-        <h1>{{ section.settings.headline | escape }}</h1>
+        <h1>{{ section.settings.headline | escape | replace: "a Bigger Crowd.", "<span>a Bigger Crowd.</span>" }}</h1>
         <p>I’m Dylan Koch, drummer with the Koch-Marshall Trio.</p><p>{{ section.settings.intro | escape }}</p>
         <p><strong>Even if you’ve never opened Ads Manager.</strong></p>
         {{ buy }}

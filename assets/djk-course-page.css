@@ -165,7 +165,7 @@
 .dkc .dkc-buy { gap: .28em; }
 .dkc .dkc-buy span { border: 0; padding: 0; }
 .dkc-hero { padding: clamp(16px, 4svh, 50px) 0; }
-.dkc-hero h1 { font-size: clamp(32px, min(3.45vw, 5.7svh), 50px); }
+.dkc-hero h1 { font-size: clamp(32px, min(3.65vw, 6.5svh), 54px); }
 .dkc-hero p:not(.dkc-tag) { margin: 12px 0; line-height: 1.4; }
 .dkc-hero .dkc-tag { margin-bottom: 12px; }
 .dkc-hero .dkc-buy { margin-top: 2px; }
@@ -173,7 +173,7 @@
   .dkc-hero { gap: 10px; text-align: center; padding: 14px 0; }
   .dkc-hero > div { display: contents; }
   .dkc-hero .dkc-tag { display: none; }
-  .dkc-hero h1 { font-size: clamp(24px, min(7vw, 3.6svh), 34px); }
+  .dkc-hero h1 { font-size: clamp(25px, min(7.6vw, 4.2svh), 40px); }
   .dkc-hero .dkc-art { grid-row: 2; justify-self: center; width: min(72vw, 29svh, 310px); }
   .dkc-hero p:not(.dkc-tag) { margin: 0 auto; font-size: 15px; line-height: 1.32; text-wrap: pretty; }
   .dkc-hero .dkc-buy { margin: 0; padding: 12px; }
@@ -184,3 +184,5 @@
   .dkc-hero .dkc-art { width: min(60vw, 23svh); }
   .dkc-hero p:not(.dkc-tag) { font-size: 14px; }
 }
+.dkc-hero h1 span { color: var(--blue); white-space: nowrap; }
+.dkc-hero p strong { font-weight: 600; }
