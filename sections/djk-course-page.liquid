@@ -10,7 +10,7 @@
 -%}
 {%- capture buy -%}
   {%- if offer.available -%}
-    <a class="dkc-buy" href="{{ routes.cart_url }}/{{ offer.id }}:1">{% if course.handle == "meta-ads-for-musicians" and cart.currency.iso_code == "USD" and offer.price == 4700 %}<span style="text-align:center">Show Me How for <s style="font-size:.88em;text-decoration-thickness:2px">$97</s> {{ offer.price | money_without_trailing_zeros }}<span style="display:block;font-size:13px;font-weight:600;line-height:1.3;margin-top:3px">Launch price · $97 after launch</span></span>{% else %}Show Me How for {{ offer.price | money_without_trailing_zeros }}{% endif %}</a>
+    <a class="dkc-buy" href="{{ routes.cart_url }}/{{ offer.id }}:1">{% if course.handle == "meta-ads-for-musicians" and cart.currency.iso_code == "USD" and offer.price == 4700 %}<span style="text-align:center">Show Me How for <s style="font-size:.88em;text-decoration-thickness:2px">$97</s> {{ offer.price | money_without_trailing_zeros }}<span style="display:block;font-size:13px;font-weight:600;line-height:1.3;margin-top:3px">Launch Price 52% off!</span></span>{% else %}Show Me How for {{ offer.price | money_without_trailing_zeros }}{% endif %}</a>
   {%- else -%}
     <button class="dkc-buy" disabled>Currently unavailable</button>
   {%- endif -%}
