@@ -186,3 +186,5 @@
 }
 .dkc-hero h1 span { color: var(--blue); white-space: nowrap; }
 .dkc-hero p strong { font-weight: 600; }
+.dkc-hero p.dkc-intro strong { font: inherit; font-weight: 700; letter-spacing: inherit; color: var(--ink); }
+.dkc-hero .dkc-intro span { text-decoration: underline; text-underline-offset: .16em; text-decoration-thickness: 1px; }

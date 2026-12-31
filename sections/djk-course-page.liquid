@@ -21,7 +21,7 @@
       <div>
         <p class="dkc-tag">{{ course.title | default: page.title | escape }}</p>
         <h1>{{ section.settings.headline | escape | replace: "a Bigger Crowd.", "<span>a Bigger Crowd.</span>" }}</h1>
-        <p>I’m Dylan Koch, drummer with the Koch-Marshall Trio.</p><p>{{ section.settings.intro | escape }}</p>
+        <p>I’m Dylan Koch, drummer with the Koch-Marshall Trio.</p><p class="dkc-intro">{{ section.settings.intro | escape | replace: "exact", "<strong>exact</strong>" | replace: "27,000", "<strong>27,000</strong>" | replace: "music and merchandise", "<strong>music and merchandise</strong>" | replace: "with videos you probably already have on your phone", "<span>with videos you probably already have on your phone</span>" }}</p>
         <p><strong>Even if you’ve never opened Ads Manager.</strong></p>
         {{ buy }}
         <small>One-time payment · Self-paced · Ad spend separate</small>
