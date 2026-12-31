@@ -10,7 +10,7 @@
 -%}
 {%- capture buy -%}
   {%- if offer.available -%}
-    <a class="dkc-buy" href="{{ routes.cart_url }}/{{ offer.id }}:1">Get the full course <span>{{ offer.price | money_without_trailing_zeros }}</span></a>
+    <a class="dkc-buy" href="{{ routes.cart_url }}/{{ offer.id }}:1">Show Me How for <span>{{ offer.price | money_without_trailing_zeros }}</span></a>
   {%- else -%}
     <button class="dkc-buy" disabled>Currently unavailable</button>
   {%- endif -%}
@@ -21,8 +21,8 @@
       <div>
         <p class="dkc-tag">{{ course.title | default: page.title | escape }}</p>
         <h1>{{ section.settings.headline | escape }}</h1>
-        <p class="dkc-long">{{ section.settings.intro | escape }}</p>
-        <p class="dkc-short">Promote shows, grow your email list and sell merch with touring drummer Dylan Koch.</p>
+        <p>I’m Dylan Koch, drummer with the Koch-Marshall Trio.</p><p>{{ section.settings.intro | escape }}</p>
+        <p><strong>Even if you’ve never opened Ads Manager.</strong></p>
         {{ buy }}
         <small>One-time payment · Self-paced · Ad spend separate</small>
       </div>

@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
@@ -183,8 +192,8 @@
         "question6"
       ],
       "settings": {
-        "headline": "Learn to run Facebook & Instagram ads for your music.",
-        "intro": "I’m Dylan Koch, drummer with the Koch-Marshall Trio. Follow me through Ads Manager to promote a show, grow your email list or sell merch using footage you already have.",
+        "headline": "How a Touring Drummer Uses Meta Ads to Pack Rooms and Reach Thousands of Fans",
+        "intro": "Learn the exact Facebook and Instagram advertising process I use to promote our tours, grow our 27,000-person email list and sell music and merchandise, all with videos you probably already have on your phone.",
         "lessons": 33,
         "pages": 88,
         "portrait": "shopify://shop_images/iU0O-yuA_02bee8a2-a15f-4fbf-ac07-30d89f7d5858.jpg",
